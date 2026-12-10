@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoreline Audit | Forecast intelligence</title>
+  <style>/* DASHBOARD_CSS */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SA</div>
+      <div><strong>Scoreline Audit</strong><span>Forecast evaluation</span></div>
+    </div>
+    <nav aria-label="Report sections">
+      <a href="#overview">Overview</a><a href="#comparison">Models</a><a href="#weakness">Scorelines</a>
+      <a href="#calibration">Confidence</a><a href="#matches">Matches</a>
+    </nav>
+    <div class="version">v0.2.0 <span>Offline report</span></div>
+  </header>
+  <main>
+    <section class="intro" id="overview">
+      <div>
+        <h1>How accurate is your model?</h1>
+        <p id="dataset-description">Loading the embedded forecast dataset…</p>
+      </div>
+      <div class="actions">
+        <button id="export-csv" class="secondary" type="button">Export CSV</button>
+        <button id="export-json" type="button">Export JSON</button>
+      </div>
+    </section>
+    <section class="filters panel" aria-label="Report filters">
+      <div class="filters-head">
+        <h2>Evaluation scope</h2>
+        <button type="button" class="text-button" id="reset">Reset filters</button>
+      </div>
+      <div class="filter-grid">
+        <fieldset><legend>Models to compare</legend><div id="model-options" class="model-options"></div></fieldset>
+        <label>Season<select id="season"><option value="">All seasons</option></select></label>
+        <label>Team<select id="team"><option value="">All teams</option></select></label>
+        <label>Inspect model<select id="focus"></select></label>
+      </div>
+      <p id="coverage" class="context" aria-live="polite"></p>
+    </section>
+    <div id="empty-state" class="empty panel" hidden><h2>No comparable fixtures</h2><p>Select at least one model, or change the season and team filters.</p></div>
+    <div id="report">
+      <section id="cards" class="stat-grid" aria-label="Key performance indicators"></section>
+      <section class="panel" id="comparison">
+        <div class="panel-title"><div><h2>Model comparison</h2><p>All selected models are evaluated on their shared fixtures. Optional metrics show their own coverage.</p></div></div>
+        <div class="table-wrap"><table id="comparison-table"></table></div>
+        <p class="caption">↓ Lower loss is better. Compare optional metrics directly when coverage is on the same fixtures. A dash indicates unavailable data.</p>
+      </section>
+      <div class="paired" id="weakness">
+        <section class="panel">
+          <div class="panel-title"><div><h2>Scoreline frequency</h2><p id="score-insight"></p></div></div>
+          <div class="legend"><span><i class="swatch predicted"></i>Predicted</span><span><i class="swatch actual"></i>Actual</span></div>
+          <div id="score-chart" class="bar-chart"></div>
+          <div class="table-wrap compact-table"><table id="score-table"></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><div><h2>Home, draw & away</h2><p id="outcome-insight"></p></div></div>
+          <div id="outcome-chart"></div>
+          <h3>Confusion matrix</h3>
+          <p class="caption">Actual result by predicted outcome.</p>
+          <div class="table-wrap"><table id="confusion-table" class="matrix"></table></div>
+        </section>
+      </div>
+      <section class="panel" id="calibration">
+        <div class="panel-title"><div><h2>Confidence calibration</h2><p id="confidence-insight"></p></div></div>
+        <div class="legend"><span><i class="swatch predicted"></i>Mean probability</span><span><i class="swatch actual"></i>Observed hit rate</span></div>
+        <div id="confidence-chart" class="bar-chart"></div>
+        <div class="table-wrap"><table id="calibration-table"></table></div>
+        <p class="caption">Bins evaluate the probability of the single first-choice score. Empty bins have no observations.</p>
+      </section>
+      <section class="panel" id="matches">
+        <div class="panel-title"><div><h2>Match explorer</h2><p>Search fixtures and inspect ranked score probabilities for the selected model.</p></div></div>
+        <div class="explorer-controls">
+          <label class="search-label">Search fixtures<input id="search" type="search" placeholder="Team or match ID"></label>
+          <label>Result<select id="match-result"><option value="">All results</option><option value="hit">Exact hit</option><option value="miss">Exact miss</option></select></label>
+        </div>
+        <div class="explorer-layout">
+          <div>
+            <div class="table-wrap"><table id="match-table"></table></div>
+            <div class="pagination"><button class="secondary" id="previous" type="button">Previous</button><span id="page-status" aria-live="polite"></span><button class="secondary" id="next" type="button">Next</button></div>
+          </div>
+          <aside class="match-detail" id="match-detail" aria-live="polite"><p>Select a fixture to inspect its forecast.</p></aside>
+        </div>
+      </section>
+    </div>
+    <footer>Scoreline Audit · MIT License · Evaluation from supplied completed fixtures</footer>
+  </main>
+  <script type="application/json" id="audit-data">__AUDIT_DATA__</script>
+  <script>/* AUDIT_METRICS */</script>
+  <script>/* DASHBOARD_JS */</script>
+</body>
+</html>

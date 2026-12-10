@@ -1,0 +1,12 @@
+{
+  "reference": [
+    {"match_id":"demo-a","season":"2025-26","home":"North FC","away":"West FC","kickoff":"2025-08-15T19:00:00Z","pred_home":1,"pred_away":1,"actual_home":2,"actual_away":0,"ranked_scores":[{"home":1,"away":1,"p":0.15},{"home":1,"away":0,"p":0.13},{"home":2,"away":0,"p":0.10},{"home":2,"away":1,"p":0.09},{"home":0,"away":0,"p":0.08}],"outcomes":[0.52,0.26,0.22],"actual_score_probability":0.10},
+    {"match_id":"demo-b","season":"2025-26","home":"East FC","away":"South FC","kickoff":"2025-08-16T15:00:00Z","pred_home":1,"pred_away":1,"actual_home":1,"actual_away":1,"ranked_scores":[{"home":1,"away":1,"p":0.18},{"home":1,"away":0,"p":0.12},{"home":0,"away":0,"p":0.11},{"home":2,"away":1,"p":0.08},{"home":0,"away":1,"p":0.07}],"outcomes":[0.39,0.35,0.26],"actual_score_probability":0.18},
+    {"match_id":"demo-c","season":"2025-26","home":"South FC","away":"North FC","kickoff":"2025-08-23T15:00:00Z","pred_home":1,"pred_away":1,"actual_home":0,"actual_away":2,"ranked_scores":[{"home":1,"away":1,"p":0.14},{"home":0,"away":1,"p":0.12},{"home":1,"away":2,"p":0.10},{"home":0,"away":2,"p":0.09},{"home":1,"away":0,"p":0.08}],"outcomes":[0.33,0.28,0.39],"actual_score_probability":0.09}
+  ],
+  "challenger": [
+    {"match_id":"demo-a","season":"2025-26","home":"North FC","away":"West FC","kickoff":"2025-08-15T19:00:00Z","pred_home":2,"pred_away":0,"actual_home":2,"actual_away":0,"ranked_scores":[{"home":2,"away":0,"p":0.16},{"home":1,"away":0,"p":0.14},{"home":1,"away":1,"p":0.12},{"home":2,"away":1,"p":0.09},{"home":0,"away":0,"p":0.07}],"outcomes":[0.61,0.23,0.16],"actual_score_probability":0.16},
+    {"match_id":"demo-b","season":"2025-26","home":"East FC","away":"South FC","kickoff":"2025-08-16T15:00:00Z","pred_home":1,"pred_away":0,"actual_home":1,"actual_away":1,"ranked_scores":[{"home":1,"away":0,"p":0.16},{"home":1,"away":1,"p":0.14},{"home":0,"away":0,"p":0.12},{"home":2,"away":0,"p":0.09},{"home":0,"away":1,"p":0.07}],"outcomes":[0.42,0.32,0.26],"actual_score_probability":0.14},
+    {"match_id":"demo-c","season":"2025-26","home":"South FC","away":"North FC","kickoff":"2025-08-23T15:00:00Z","pred_home":0,"pred_away":1,"actual_home":0,"actual_away":2,"ranked_scores":[{"home":0,"away":1,"p":0.17},{"home":0,"away":2,"p":0.14},{"home":1,"away":1,"p":0.10},{"home":1,"away":2,"p":0.08},{"home":0,"away":0,"p":0.07}],"outcomes":[0.22,0.26,0.52],"actual_score_probability":0.14}
+  ]
+}
